@@ -1,0 +1,16 @@
+{
+  "name": "interactive-poster",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npx netlify-cli dev",
+    "start": "node --env-file=.env database.js"
+  },
+  "dependencies": {
+    "mongoose": "^9.12.0"
+  }
+}

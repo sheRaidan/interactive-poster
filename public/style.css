@@ -1,0 +1,22 @@
+html{
+    font-size: 10px;
+}
+body{
+    font-size: 1.6rem;
+    margin: 0;
+}
+
+main{
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+}
+
+header, h2, .buttons{
+    grid-column: span 12;
+    text-align: center;
+}
+
+.buttons button{
+    max-width: 8em;
+    vertical-align: top;
+}
