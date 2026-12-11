@@ -25,6 +25,9 @@ app.get("/tv/:title", (req, res) => {
     .then(json => res.send(json));
 });
 
+app.get('/', (req, res) => {
+  res.send('API is running');
+});
 
 const port = 3000
 // app.listen(...): starts the web server and prints a message when it's ready.
