@@ -11,7 +11,7 @@ main{
     grid-template-columns: repeat(12, 1fr);
 }
 
-header, h2, .buttons{
+header, .buttons{
     grid-column: span 12;
     text-align: center;
 }
@@ -19,4 +19,9 @@ header, h2, .buttons{
 .buttons button{
     max-width: 8em;
     vertical-align: top;
+}
+
+.swatch{
+    width:100px;
+    height:100px;
 }

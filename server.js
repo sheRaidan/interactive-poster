@@ -6,4 +6,29 @@ app.get("/movie/:title", (req, res) => {
     var url = new URL("https://api.themoviedb.org/3/search/movie");
     url.searchParams.set("query", req.params.title);
     url.searchParams.set("api_key", process.env.TMDB_API_KEY);
+
+    fetch(url.href)
+    .then(response => response.json())
+    .then(json => { 
+        res.send(json)
 });
+
+});
+
+app.get("/tv/:title", (req, res) => {
+    var url = new URL("https://api.themoviedb.org/3/search/tv");
+    url.searchParams.set("query", req.params.title);
+    url.searchParams.set("api_key", process.env.TMDB_API_KEY);
+
+    fetch(url)
+    .then(response => response.json())
+    .then(json => res.send(json));
+});
+
+
+const port = 3000
+// app.listen(...): starts the web server and prints a message when it's ready.
+// You can then open the URL in your browser to use the app locally.
+app.listen(port, () => {
+    console.log(`Express is live at http://localhost:${port}`)
+})

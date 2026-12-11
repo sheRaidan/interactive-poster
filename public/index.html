@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script type="module" src="/main.js"></script>
+    <script src="https://unpkg.com/colorthief@3/dist/umd/color-thief.global.js"></script>
 </head>
 <body>
     <main>
@@ -15,23 +15,31 @@
             <h1>Interactive Posters</h1>
             <p>A journey into some of my favourite movies & shows</p>
         </header>
-        <h2>Movies</h2>
+        
         <div class="buttons">
-            <button onclick="getMedia('coraline', 'movie')">Coraline</button>
-            <button onclick="getMedia('tangled', 'movie')">Tangled</button>
-            <button onclick="getMedia('the+lego+batman+movie', 'movie')">The LEGO Batman Movie</button>
+            <h2>Movies</h2>
+            <button onclick="getMedia('coraline', 'movie'); ">Coraline</button>
+            <button onclick="getMedia('tangled', 'movie'); ">Tangled</button>
+            <button onclick="getMedia('the+lego+batman+movie', 'movie'); ">The LEGO Batman Movie</button>
         </div>
-        <h2>Shows</h2>
+        
         <div class="buttons">
-            <button onclick="getMedia('community', 'tv')">Community</button>
-            <button onclick="getMedia('buffy+the+vampire+slayer', 'tv')">Buffy the Vampire Slayer</button>
-            <button onclick="getMedia('new+girl', 'tv')">New Girl</button>
-            <button onclick="getMedia('lucifer', 'tv')">Lucifer</button>
-            <button onclick="getMedia('brooklyn+nine+nine', 'tv')">Brooklyn 99</button>
-            <button onclick="getMedia('brain+games', 'tv')">Brain Games</button>
+            <h2>Shows</h2>
+            <button onclick="getMedia('community', 'tv'); ">Community</button>
+            <button onclick="getMedia('buffy+the+vampire+slayer', 'tv'); ">Buffy the Vampire Slayer</button>
+            <button onclick="getMedia('new+girl', 'tv'); ">New Girl</button>
+            <button onclick="getMedia('lucifer', 'tv'); ">Lucifer</button>
+            <button onclick="getMedia('brooklyn+nine+nine', 'tv'); ">Brooklyn 99</button>
+            <button onclick="getMedia('brain+games', 'tv'); ">Brain Games</button>
         </div>
     </main>
+
+    <div id="poster">
+        <h1 id="title"></h1>
+        <p id="desc"></p>
+        <p id="palette"></p>
+    </div>
     
-    <!-- <script src="main.js"></script> -->
+    <script src="main.js"></script>
 </body>
 </html>
