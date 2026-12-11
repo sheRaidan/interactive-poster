@@ -39,7 +39,7 @@ function getMedia(title, type){
             
             await img.decode(); // Ensures the image is ready before returning or drawing to canvas
 
-            const palette = await ColorThief.getPalette(img, {colorCount: 8, colorSpace: 'rgb'});
+            const palette = await ColorThief.getPalette(img, {colorCount: 3, colorSpace: 'rgb'});
             console.log(palette)
             palette.forEach(c => {
                 console.log(c.hex())
@@ -78,7 +78,7 @@ function getMedia(title, type){
             
             await img.decode(); // Ensures the image is ready before returning or drawing to canvas
 
-            const palette = await ColorThief.getPalette(img, {colorCount: 8, colorSpace: 'rgb'});
+            const palette = await ColorThief.getPalette(img, {colorCount: 3, colorSpace: 'rgb'});
             console.log(palette)
             palette.forEach(c => {
                 console.log(c.hex())

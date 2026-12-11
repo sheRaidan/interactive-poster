@@ -22,10 +22,10 @@ header, .buttons{
 }
 
 .swatch{
-    width:100px;
-    height:100px;
+    width:100%;
+    height:50px;
 }
 #palette{
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(3, 1fr);
 }
