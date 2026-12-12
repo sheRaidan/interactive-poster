@@ -39,13 +39,15 @@ function getMedia(title, type){
             
             await img.decode(); // Ensures the image is ready before returning or drawing to canvas
 
-            const palette = await ColorThief.getPalette(img, {colorCount: 3, colorSpace: 'rgb'});
+            const palette = await ColorThief.getPalette(img, {colorCount: 12, colorSpace: 'rgb'});
             console.log(palette)
             palette.forEach(c => {
                 console.log(c.hex())
                 let swatch = document.createElement('div')
                 swatch.className="swatch"
                 swatch.style.backgroundColor = c.hex();
+                swatch.style.color = c.textColor;
+                swatch.innerHTML = `Hue: ${c.hsl().h} deg, Sat: ${c.hsl().s}%, Light: ${c.hsl().l}%`;
                 colours.appendChild(swatch);
             }); 
             nameOfThing.innerHTML = result.original_title;
@@ -78,13 +80,15 @@ function getMedia(title, type){
             
             await img.decode(); // Ensures the image is ready before returning or drawing to canvas
 
-            const palette = await ColorThief.getPalette(img, {colorCount: 3, colorSpace: 'rgb'});
+            const palette = await ColorThief.getPalette(img, {colorCount: 12, colorSpace: 'rgb'});
             console.log(palette)
             palette.forEach(c => {
                 console.log(c.hex())
                 let swatch = document.createElement('div')
                 swatch.className="swatch"
                 swatch.style.backgroundColor = c.hex();
+                swatch.style.color = c.textColor;
+                swatch.innerHTML = `Hue: ${c.hsl().h} deg, Sat: ${c.hsl().s}%, Light: ${c.hsl().l}%`;
                 colours.appendChild(swatch);
             }); 
             nameOfThing.innerHTML = result.original_name;
