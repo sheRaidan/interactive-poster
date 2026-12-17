@@ -1,6 +1,7 @@
 import express from "express";
 const app = express();
 app.use(express.static("public"));
+app.get('/', (req, res) => { res.redirect('/index.html') })
 
 app.get("/movie/:title", (req, res) => {
     var url = new URL("https://api.themoviedb.org/3/search/movie");
