@@ -1,9 +1,26 @@
+:root{
+    --bg1: midnightblue;
+    --bg2: midnightblue;
+    --text1: black;
+    --text2: darkgrey;
+    --accent: midnightblue;
+    --size: 0vw;
+}
+
 html{
     font-size: 10px;
 }
 body{
     font-size: 1.6rem;
     margin: 0;
+    background: midnightblue;
+    color: azure;
+    font-family: "Aclonica", sans-serif;
+}
+
+h1{
+    font-family: "Danfo", serif;
+    letter-spacing: 0.05em;
 }
 
 main{
@@ -14,18 +31,80 @@ main{
 header, .buttons{
     grid-column: span 12;
     text-align: center;
+    padding-bottom: 15px;
+}
+.small{
+    grid-column: span 6;
+    font-size: 1.4rem;
 }
 
 .buttons button{
     max-width: 8em;
     vertical-align: top;
+    color: azure;
+    background: darkslategrey;
+    border: none;
+    border-radius: 10px;
+    font-family: "Aclonica", sans-serif;
 }
 
 .swatch{
+    box-sizing: border-box;
     width:100%;
-    height:50px;
+    height:75px;
+    font-size: 0;
+    padding: 2em 5px 0 5px;
+}
+.swatch:hover{
+    font-size: 1rem;
 }
 #palette{
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(12, 1fr);
+    margin: 0 -20px 0 -20px;
+    border-radius: 30px 30px 0 0;
+    overflow: hidden;
+}
+
+#poster{
+    background: var(--bg1);
+    color: var(--text1);
+    padding: 0 20px 0 20px;
+}
+#vote{
+    background: var(--accent);
+    width: var(--size);
+    height: 10px;
+    margin-left: -20px;
+    border-bottom-right-radius: 10px;
+    transition: all 0.2s;
+}
+#title{
+    /* background: var(--bg2); */
+    border-bottom: 5px solid var(--accent);
+    width: fit-content;
+}
+#date{
+    color: var(--text2);
+    font-style: italic;
+}
+#desc{
+    /* color: var(--text2); */
+    background: var(--bg2);
+    border-radius: 30px;
+    padding: 30px;
+}
+#why h2{
+    background: var(--bg2);
+    border-radius: 50%;
+    text-align: center;
+    width: fit-content;
+}
+#why p{
+    border-top: 1px dashed var(--accent);
+    transition: all 0.2s;
+}
+.hide{
+    height: 0;
+    overflow: hidden;
 }
