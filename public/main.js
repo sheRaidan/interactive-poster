@@ -82,7 +82,7 @@ function getMedia(title, type){
                     reasoning = reason[i].why;
                 }
             }
-            why.innerHTML = `<h2 onclick='showReason()'>Why I Like This</h2><p class='hide'>${reasoning}</p>`;
+            why.innerHTML = `<hr><h2 onclick='showReason()'>Why I Like This</h2><p class='hide'>${reasoning}</p>`;
 
             r.style.setProperty("--size", `${result.vote_average*10}vw`);
             createColours(hsl);
@@ -136,7 +136,7 @@ function getMedia(title, type){
                     reasoning = reason[i].why;
                 }
             }
-            why.innerHTML = `<h2 onclick='showReason()'>Why I Like This</h2><p class='hide'>${reasoning}</p>`;
+            why.innerHTML = `<hr><h2 onclick='showReason()'>Why I Like This</h2><p class='hide'>${reasoning}</p>`;
 
             r.style.setProperty("--size", `${result.vote_average*10}vw`);
             createColours(hsl);
@@ -240,22 +240,28 @@ function createColours(hslList){
     }
 
     // check that the current accent isn't already used
-    if ((accent.every((val, index) => val === light1[index]) || accent.every((val, index) => val === light2[index]))||(accent.every((val, index) => val === dark1[index]) || accent.every((val, index) => val === dark2[index]))){
-        console.log("based on sat");
-        var sat = hslList.map(row => row[1]);
-        sat.sort(function(a, b){return b - a});
-        console.log(sat);
+    var sat = hslList.map(row => row[1]);
+    sat.sort(function(a, b){return b - a});
+    console.log(sat);
 
-        for (i = 0; i < hslList.length; i++){
-            // console.log(i);
-            if (hslList[i][1] == sat[0]){
-                r.style.setProperty("--accent", `hsl(${hslList[i][0]}deg, ${hslList[i][1]}%, ${hslList[i][2]}%)`);
-                accent = hslList[i];
-                console.log(accent+ ": accent");
+    var isBest = false;
+    var satIndex = 0;
+
+    while (!isBest){
+        if ((accent.every((val, index) => val === light1[index]) || accent.every((val, index) => val === light2[index]))||(accent.every((val, index) => val === dark1[index]) || accent.every((val, index) => val === dark2[index]))){
+            console.log("redo");
+            for (i = 0; i < hslList.length; i++){
+                // console.log(i);
+                if (hslList[i][1] == sat[satIndex]){
+                    r.style.setProperty("--accent", `hsl(${hslList[i][0]}deg, ${hslList[i][1]}%, ${hslList[i][2]}%)`);
+                    accent = hslList[i];
+                    console.log(accent+ ": accent");
+                }
             }
+        }else{
+            isBest = true;
         }
-    }else{
-        console.log("based on hue");
+        satIndex++;
     }
 }
 
