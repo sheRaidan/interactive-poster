@@ -5,6 +5,7 @@ var buttons = document.querySelectorAll(".buttons");
 var r = document.querySelector(':root');
 
 var colours = document.getElementById("palette");
+var num = document.getElementById("num");
 var nameOfThing = document.getElementById("title");
 var date = document.getElementById("date");
 var desc = document.getElementById("desc");
@@ -75,6 +76,7 @@ function getMedia(title, type){
             nameOfThing.innerHTML = result.original_title;
             date.innerHTML = result.release_date;
             desc.innerHTML = result.overview;
+            num.innerHTML = result.vote_average+"/10";
 
             var reasoning = "";
             for (i = 0; i < reason.length; i++){
@@ -129,6 +131,7 @@ function getMedia(title, type){
             nameOfThing.innerHTML = result.original_name;
             date.innerHTML = result.first_air_date;
             desc.innerHTML = result.overview;
+            num.innerHTML = result.vote_average+"/10";
 
             var reasoning = "";
             for (i = 0; i < reason.length; i++){

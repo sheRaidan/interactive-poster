@@ -93,6 +93,12 @@ header, .buttons{
     border-bottom-right-radius: 10px;
     transition: all 0.2s;
 }
+#num{
+    position: fixed;
+    left: var(--size);
+    font-family: "Danfo", serif;
+    top: -5px;
+}
 #title{
     /* background: var(--bg2); */
     border-bottom: 5px solid var(--accent);
