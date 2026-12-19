@@ -155,43 +155,43 @@ function createColours(hslList){
     console.log(hslList);
 
     // average out similar colours
-    var refinedList = [];
+    // var refinedList = [];
 
-    for (i = 0; i < hslList.length; i++){
-        var collectSimilar = [];
-        var h = 0;
-        var s = 0;
-        var l = 0;
-        var moddedList = hslList;
-        for (j = i+1; j < moddedList.length; j++){
-            // console.log(collectSimilar);
-            if ((moddedList[i][0] > moddedList[j][0]-20 && moddedList[i][0] < moddedList[j][0]+20) && ((moddedList[i][1] > moddedList[j][1]-20 && moddedList[i][1] < moddedList[j][1]+20) && (moddedList[i][2] > moddedList[j][2]-20 && moddedList[i][2] < moddedList[j][2]+20))){
-                collectSimilar.push([moddedList[j][0], moddedList[j][1], moddedList[j][2]]);
-                moddedList.splice(i, 1);
-            }
-        }
-        collectSimilar.push([moddedList[i][0], moddedList[i][1], moddedList[i][2]]);
+    // for (i = 0; i < hslList.length; i++){
+    //     var collectSimilar = [];
+    //     var h = 0;
+    //     var s = 0;
+    //     var l = 0;
+    //     var moddedList = hslList;
+    //     for (j = i+1; j < moddedList.length; j++){
+    //         // console.log(collectSimilar);
+    //         if ((moddedList[i][0] > moddedList[j][0]-20 && moddedList[i][0] < moddedList[j][0]+20) && ((moddedList[i][1] > moddedList[j][1]-20 && moddedList[i][1] < moddedList[j][1]+20) && (moddedList[i][2] > moddedList[j][2]-20 && moddedList[i][2] < moddedList[j][2]+20))){
+    //             collectSimilar.push([moddedList[j][0], moddedList[j][1], moddedList[j][2]]);
+    //             moddedList.splice(i, 1);
+    //         }
+    //     }
+    //     collectSimilar.push([moddedList[i][0], moddedList[i][1], moddedList[i][2]]);
 
-        collectSimilar.forEach(colour =>{
-            // console.log(colour);
-            h += colour[0];
-            s += colour[1];
-            l += colour[2];
-        });
+    //     collectSimilar.forEach(colour =>{
+    //         // console.log(colour);
+    //         h += colour[0];
+    //         s += colour[1];
+    //         l += colour[2];
+    //     });
 
-        h /= collectSimilar.length;
-        s /= collectSimilar.length;
-        l /= collectSimilar.length;
+    //     h /= collectSimilar.length;
+    //     s /= collectSimilar.length;
+    //     l /= collectSimilar.length;
 
-        refinedList.push([h, s, l]);
-    }
+    //     refinedList.push([h, s, l]);
+    // }
 
     console.log(hslList);
 
-    console.log(refinedList);
+    // console.log(refinedList);
 
     // find 2 darkest & find 2 lightest
-    lightness = refinedList.map(row => row[2]);
+    lightness = hslList.map(row => row[2]);
     lightness.sort(function(a, b){return a - b});
 
     console.log(lightness);
@@ -200,22 +200,22 @@ function createColours(hslList){
 
     // how to get where in refinedList the lightness value appears ?
     // maybe an if loop ?
-    for (i = 0; i < refinedList.length; i++){
-        if (refinedList[i][2] == lightness[0]){
-            r.style.setProperty("--bg1", `hsl(${refinedList[i][0]}deg, ${refinedList[i][1]}%, ${refinedList[i][2]}%)`);
-            dark1 = refinedList[i];
+    for (i = 0; i < hslList.length; i++){
+        if (hslList[i][2] == lightness[0]){
+            r.style.setProperty("--bg1", `hsl(${hslList[i][0]}deg, ${hslList[i][1]}%, ${hslList[i][2]}%)`);
+            dark1 = hslList[i];
             console.log(dark1+ ": bg1");
-        }else if (refinedList[i][2] == lightness[1]){
-            r.style.setProperty("--bg2", `hsl(${refinedList[i][0]}deg, ${refinedList[i][1]}%, ${refinedList[i][2]}%)`);
-            dark2 = refinedList[i];
+        }else if (hslList[i][2] == lightness[1]){
+            r.style.setProperty("--bg2", `hsl(${hslList[i][0]}deg, ${hslList[i][1]}%, ${hslList[i][2]}%)`);
+            dark2 = hslList[i];
             console.log(dark2+ ": bg2");
-        }else if (refinedList[i][2] == lightness[lightness.length -2]){
-            r.style.setProperty("--text2", `hsl(${refinedList[i][0]}deg, ${refinedList[i][1]}%, ${refinedList[i][2]}%)`);
-            light2 = refinedList[i];
+        }else if (hslList[i][2] == lightness[lightness.length -2]){
+            r.style.setProperty("--text2", `hsl(${hslList[i][0]}deg, ${hslList[i][1]}%, ${hslList[i][2]}%)`);
+            light2 = hslList[i];
             console.log(light2+ ": text2");
-        }else if (refinedList[i][2] == lightness[lightness.length -1]){
-            r.style.setProperty("--text1", `hsl(${refinedList[i][0]}deg, ${refinedList[i][1]}%, ${refinedList[i][2]}%)`);
-            light1 = refinedList[i];
+        }else if (hslList[i][2] == lightness[lightness.length -1]){
+            r.style.setProperty("--text1", `hsl(${hslList[i][0]}deg, ${hslList[i][1]}%, ${hslList[i][2]}%)`);
+            light1 = hslList[i];
             console.log(light1+ ": text1");
         }
     }
