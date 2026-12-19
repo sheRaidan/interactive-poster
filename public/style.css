@@ -5,6 +5,7 @@
     --text2: darkgrey;
     --accent: midnightblue;
     --size: 0vw;
+    --size2: 0vh;
 }
 
 html{
@@ -117,6 +118,12 @@ header, .buttons{
 hr{
     border: none;
     border-top: 1px dashed var(--accent);
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+}
+
+#desc, hr, #why p{
+    width: 75vw;
 }
 #why h2{
     background: var(--bg2);
@@ -124,10 +131,27 @@ hr{
     text-align: center;
     width: fit-content;
 }
-/* #why p{
-    border-top: 1px dashed var(--accent);
+#genre{
+    position: fixed;
+    width: fit-content;
+    right: 20px;
+    top: var(--size2);
     transition: all 0.2s;
-} */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+.genre{
+    box-sizing: border-box;
+    width: fit-content;
+    border-radius: 30px;
+    border: 5px dashed var(--accent);
+    color: var(--text2);
+    font-family: "Danfo", serif;
+    transition: all 0.2s;
+    padding: 5vh;
+    margin-bottom: 1vh;
+}
 .hide{
     height: 0;
     overflow: hidden;

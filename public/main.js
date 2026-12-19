@@ -9,6 +9,7 @@ var num = document.getElementById("num");
 var nameOfThing = document.getElementById("title");
 var date = document.getElementById("date");
 var desc = document.getElementById("desc");
+var genreList = document.getElementById("genre");
 
 var result;
 
@@ -26,6 +27,36 @@ var reason = [
     {search: "brain+games", why: "I'm a nerd. "}
 ];
 
+var genres = [ // the link for the genre list on the API wasn't working so I'm adding the list myself as a proof of concept
+    {"id": 28, "name": "Action"},
+    {"id": 12, "name": "Adventure"},
+    {"id": 10759, "name": "Action & Adventure"},
+    {"id": 16, "name": "Animation"},
+    {"id": 35, "name": "Comedy"},
+    {"id": 80, "name": "Crime"},
+    {"id": 99, "name": "Documentary"},
+    {"id": 18, "name": "Drama"},
+    {"id": 10751, "name": "Family"},
+    {"id": 14, "name": "Fantasy"},
+    {"id": 36, "name": "History"},
+    {"id": 27, "name": "Horror"},
+    {"id": 10762, "name": "Kids"},
+    {"id": 10402, "name": "Music"},
+    {"id": 9648, "name": "Mystery"},
+    {"id": 10763, "name": "News"},
+    {"id": 10764, "name": "Reality"},
+    {"id": 10749, "name": "Romance"},
+    {"id": 878, "name": "Science Fiction"},
+    {"id": 10765, "name": "Sci-Fi & Fantasy"},
+    {"id": 10766, "name": "Soap"},
+    {"id": 10767, "name": "Talk"},
+    {"id": 10770, "name": "TV Movie"},
+    {"id": 53, "name": "Thriller"},
+    {"id": 10752, "name": "War"},
+    {"id": 10768, "name": "War & Politics"},
+    {"id": 37, "name": "Western"}
+];
+
 function getMedia(title, type){
     header.hidden = true;
     colours.innerHTML = "";
@@ -34,6 +65,8 @@ function getMedia(title, type){
         section.classList.add("small")
     });
     var hsl = [];
+
+    genreList.innerHTML = "";
 
     if(type == "movie"){
         fetch(`/movie/${title}`)
@@ -87,6 +120,29 @@ function getMedia(title, type){
             why.innerHTML = `<hr><h2 onclick='showReason()'>Why I Like This</h2><p class='hide'>${reasoning}</p>`;
 
             r.style.setProperty("--size", `${result.vote_average*10}vw`);
+
+            var genreText = [];
+
+            genres.forEach(genre =>{
+                if (result.genre_ids.includes(genre.id)){
+                    genreText.push(genre.name);
+                }
+            });
+
+            console.log(genreText);
+            genreText.forEach(genre =>{
+                var item = document.createElement('div');
+                item.className = "genre";
+                item.innerHTML = genre;
+                genreList.appendChild(item);
+            });
+
+            // line up middle of genres with middle of page
+            // 
+            var topPad = (100 - (genreText.length * 11))/2 - 10;
+
+            r.style.setProperty("--size2", `${topPad}vh`);
+
             createColours(hsl);
         })
         .catch(error => console.error(error));
@@ -142,6 +198,29 @@ function getMedia(title, type){
             why.innerHTML = `<hr><h2 onclick='showReason()'>Why I Like This</h2><p class='hide'>${reasoning}</p>`;
 
             r.style.setProperty("--size", `${result.vote_average*10}vw`);
+
+            var genreText = [];
+
+            genres.forEach(genre =>{
+                if (result.genre_ids.includes(genre.id)){
+                    genreText.push(genre.name);
+                }
+            });
+
+            console.log(genreText);
+            genreText.forEach(genre =>{
+                var item = document.createElement('div');
+                item.className = "genre";
+                item.innerHTML = genre;
+                genreList.appendChild(item);
+            });
+
+            // line up middle of genres with middle of page
+            // 
+            var topPad = (100 - (genreText.length * 11))/2 - 10;
+
+            r.style.setProperty("--size2", `${topPad}vh`);
+
             createColours(hsl);
         })
         .catch(error => console.error(error));
@@ -154,6 +233,7 @@ function getMedia(title, type){
 function createColours(hslList){
     console.log(hslList);
 
+    // I changed my mind on this section but wanted to keep it as like idk a thing that I did I guess
     // average out similar colours
     // var refinedList = [];
 
@@ -267,6 +347,15 @@ function createColours(hslList){
         satIndex++;
     }
 }
+
+// function genre(type){
+//     fetch(`/genre/${type}/list`)
+//     .then(response => response.json())
+//     .then(async data => {
+//         console.log(data);
+//     })
+//     .catch(error => console.error(error));
+// }
 
 function showReason(){
     var text = why.querySelector("p");

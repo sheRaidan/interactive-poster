@@ -11,10 +11,7 @@ app.get("/movie/:title", (req, res) => {
 
     fetch(url.href)
     .then(response => response.json())
-    .then(json => { 
-        res.send(json)
-});
-
+    .then(json => res.send(json));
 });
 
 app.get("/tv/:title", (req, res) => {
@@ -26,6 +23,28 @@ app.get("/tv/:title", (req, res) => {
     .then(response => response.json())
     .then(json => res.send(json));
 });
+
+// for some reason using a second request isn't working so I'll just add the list of genres myself as a temporary measure
+
+// app.get("/genre/movie/list", (req, res) => {
+//     var url = new URL("https://api.themoviedb.org/3/genre/movie/list");
+//     // url.searchParams.set("query", req.params.title);
+//     url.searchParams.set("api_key", process.env.TMDB_API_KEY);
+
+//     fetch(url)
+//     .then(response => response.json())
+//     .then(json => res.send(json));
+// });
+
+// app.get("/genre/tv/list", (req, res) => {
+//     var url = new URL("https://api.themoviedb.org/3/genre/tv/list");
+//     // url.searchParams.set("query", req.params.title);
+//     url.searchParams.set("api_key", process.env.TMDB_API_KEY);
+
+//     fetch(url)
+//     .then(response => response.json())
+//     .then(json => res.send(json));
+// });
 
 app.get('/', (req, res) => {
   res.send('API is running');
