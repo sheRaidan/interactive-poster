@@ -16,15 +16,15 @@ var result;
 var why = document.getElementById("why");
 var reason = [
     {search: "coraline", why: "I like the spookyness of it. "}, 
-    {search: "tangled", why: ""}, 
+    {search: "tangled", why: "It's just a fun movie from my childhood, back before the quirky girl archetype was overdone. "}, 
     {search: "the+lego+batman+movie", why: "It's the best representation of Batman as a character. "}, 
-    {search: "the+nightmare+before+christmas", why: "I like the spookyness of it. "}, 
-    {search: "community", why: "It's one of the funniest shows I've seen. "}, 
-    {search: "buffy+the+vampire+slayer", why: ""}, 
-    {search: "new+girl", why: ""}, 
-    {search: "lucifer", why: ""}, 
-    {search: "brooklyn+nine+nine", why: ""}, 
-    {search: "brain+games", why: "I'm a nerd. "}
+    {search: "the+nightmare+before+christmas", why: "I like the spookyness of it. Solid Halloween watching. "}, 
+    {search: "community", why: "It's one of the funniest shows I've seen. Found family but in a world where a community college is a fever dream. "}, 
+    {search: "buffy+the+vampire+slayer", why: "Solid Halloween watching. It's goofy when it wants to be but also really understands the emotions a teenage vampire slayer would have. "}, 
+    {search: "new+girl", why: "The unexpected dynamics between characters are just fun to watch. "}, 
+    {search: "lucifer", why: "Partly cop show, but has enough supernatural elements to be more interesting than just police stuff. "}, 
+    {search: "brooklyn+nine+nine", why: "Has a lot of humour & heart to it beyond the police stuff. Also, Holt is just amazingly written. "}, 
+    {search: "brain+games", why: "I'm a nerd. I love playing along with the little games. "}
 ];
 
 var genres = [ // the link for the genre list on the API wasn't working so I'm adding the list myself as a proof of concept
