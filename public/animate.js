@@ -1,3 +1,15 @@
+var poster = document.getElementById("poster");
+
+function setup(){
+    var canvas = createCanvas(windowWidth, windowHeight);
+    canvas.parent(poster);
+    canvas.classList.add("hide");
+}
+
+function draw(){
+    background(128);
+}
+
 function coraline(){
     console.log("did it!");
 }

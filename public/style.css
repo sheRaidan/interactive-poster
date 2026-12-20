@@ -86,6 +86,11 @@ header, .buttons{
     padding: 0 20px 0 20px;
     height: 100vh;
 }
+canvas{
+    position: fixed;
+    top: 0;
+    left: 0;
+}
 #vote{
     background: var(--accent);
     width: var(--size);
