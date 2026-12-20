@@ -11,8 +11,6 @@ var date = document.getElementById("date");
 var desc = document.getElementById("desc");
 var genreList = document.getElementById("genre");
 
-var canvas = document.querySelector("canvas");
-
 var result;
 
 var why = document.getElementById("why");
@@ -62,7 +60,6 @@ var genres = [ // the link for the genre list on the API wasn't working so I'm a
 function getMedia(title, type){
     header.hidden = true;
     colours.innerHTML = "";
-    canvas.classList.remove("hide");
 
     buttons.forEach(section=> {
         section.classList.add("small")

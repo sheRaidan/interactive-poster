@@ -17,6 +17,7 @@ body{
     background: midnightblue;
     color: azure;
     font-family: "Aclonica", sans-serif;
+    /* overflow: hidden; */
 }
 
 h1{
@@ -85,11 +86,19 @@ header, .buttons{
     color: var(--text1);
     padding: 0 20px 0 20px;
     height: 100vh;
+    overflow: hidden;
+}
+#top{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: fit-content;
+    height: fit-content;
 }
 canvas{
-    position: fixed;
-    top: 0;
-    left: 0;
+    /* width: 75vw;
+    height: 20vh; */
+    grid-row: 1 / 2;
+    grid-column: 2;
 }
 #vote{
     background: var(--accent);
@@ -113,6 +122,7 @@ canvas{
 #date{
     color: var(--text2);
     font-style: italic;
+    grid-column-start: 1;
 }
 #desc{
     /* color: var(--text2); */

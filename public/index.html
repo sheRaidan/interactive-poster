@@ -19,28 +19,31 @@
         
         <div class="buttons">
             <h2>Movies</h2>
-            <button onclick="coraline(); getMedia('coraline', 'movie'); ">Coraline</button>
-            <button onclick="tangled(); getMedia('tangled', 'movie'); ">Tangled</button>
-            <button onclick="tlbm(); getMedia('the+lego+batman+movie', 'movie'); ">The LEGO Batman Movie</button>
-            <button onclick="tnbc(); getMedia('the+nightmare+before+christmas', 'movie'); ">The Nightmare Before Christmas</button>
+            <button onclick="getMedia('coraline', 'movie'); ">Coraline</button>
+            <button onclick="getMedia('tangled', 'movie'); ">Tangled</button>
+            <button onclick="getMedia('the+lego+batman+movie', 'movie'); ">The LEGO Batman Movie</button>
+            <button onclick="getMedia('the+nightmare+before+christmas', 'movie'); ">The Nightmare Before Christmas</button>
         </div>
         
         <div class="buttons right">
             <h2>Shows</h2>
-            <button onclick="community(); getMedia('community', 'tv'); ">Community</button>
-            <button onclick="btvs(); getMedia('buffy+the+vampire+slayer', 'tv'); ">Buffy the Vampire Slayer</button>
-            <button onclick="ng(); getMedia('new+girl', 'tv'); ">New Girl</button>
-            <button onclick="lucifer(); getMedia('lucifer', 'tv'); ">Lucifer</button>
-            <button onclick="b99(); getMedia('brooklyn+nine+nine', 'tv'); ">Brooklyn 99</button>
-            <button onclick="bg(); getMedia('brain+games', 'tv'); ">Brain Games</button>
+            <button onclick="getMedia('community', 'tv'); ">Community</button>
+            <button onclick="getMedia('buffy+the+vampire+slayer', 'tv'); ">Buffy the Vampire Slayer</button>
+            <button onclick="getMedia('new+girl', 'tv'); ">New Girl</button>
+            <button onclick="getMedia('lucifer', 'tv'); ">Lucifer</button>
+            <button onclick="getMedia('brooklyn+nine+nine', 'tv'); ">Brooklyn 99</button>
+            <button onclick="getMedia('brain+games', 'tv'); ">Brain Games</button>
         </div>
     </main>
 
     <div id="poster">
         <div id="vote"></div>
         <p id="num"></p>
-        <h1 id="title"></h1>
-        <h3 id="date"></h3>
+        <div id="top">
+            <h1 id="title"></h1>
+            <h3 id="date"></h3>
+        </div>
+        
         <p id="desc"></p>
         <div id="why"></div>
         <div id="genre"></div>
